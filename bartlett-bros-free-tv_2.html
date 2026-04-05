@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bartlett Bro's Free TV — every free, legal UK streaming platform in one place. No subscriptions needed.">
+<title>Bartlett Bro's Free TV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0f0f0f;
+  --surface:  #181818;
+  --surface2: #222222;
+  --surface3: #2a2a2a;
+  --red:      #e50914;
+  --red-dark: #b0060f;
+  --red-glow: rgba(229,9,20,0.25);
+  --text:     #ffffff;
+  --text-mid: #b3b3b3;
+  --text-dim: #666666;
+  --border:   rgba(255,255,255,0.08);
+  --border2:  rgba(255,255,255,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════
+   NAVBAR
+══════════════════════════════ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: linear-gradient(180deg, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.92) 100%);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 0 32px;
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 58px;
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  color: var(--red);
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-shadow: 0 0 30px var(--red-glow);
+}
+.logo span { color: white; }
+.nav-filters {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+}
+.nav-filters::-webkit-scrollbar { display: none; }
+.nf-btn {
+  flex-shrink: 0;
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+.nf-btn:hover { color: var(--text); background: var(--surface3); }
+.nf-btn.active { background: var(--red); color: white; border-color: var(--red); }
+
+/* ══════════════════════════════
+   HERO BILLBOARD
+══════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(229,9,20,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 10% 50%, rgba(229,9,20,0.08) 0%, transparent 50%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.012) 2px,
+      rgba(255,255,255,0.012) 4px
+    );
+}
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 40%,
+    rgba(15,15,15,0.7) 70%,
+    #0f0f0f 100%
+  );
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 60px 32px 48px;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--red);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 10vw, 96px);
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+  color: white;
+  margin-bottom: 6px;
+}
+.hero-title .red { color: var(--red); }
+.hero-title .apos { color: var(--red); }
+.hero-tagline {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-mid);
+  margin-bottom: 28px;
+  max-width: 520px;
+  line-height: 1.6;
+}
+.hero-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.hstat {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 3px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-mid);
+  letter-spacing: 0.05em;
+}
+.hstat strong { color: white; }
+.hero-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  color: white;
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 20px;
+  cursor: pointer;
+  transition: background 0.18s;
+  letter-spacing: 0.03em;
+}
+.hero-share-btn:hover { background: rgba(255,255,255,0.2); }
+
+/* ══════════════════════════════
+   RED ALERT BANNER
+══════════════════════════════ */
+.alert-bar {
+  background: var(--red);
+  padding: 10px 32px;
+}
+.alert-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.alert-bar p {
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.alert-copy-btn {
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 3px;
+  color: white;
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.alert-copy-btn:hover { background: rgba(0,0,0,0.4); }
+
+/* ══════════════════════════════
+   INFO BOX
+══════════════════════════════ */
+.main-wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px 80px; }
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-left: 3px solid var(--red);
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin: 28px 0 0;
+}
+.info-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.info-text { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+.info-text strong { color: white; font-weight: 600; }
+
+/* ══════════════════════════════
+   SECTION ROWS (Netflix-style)
+══════════════════════════════ */
+.row-section { margin-top: 40px; }
+.row-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.row-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: white;
+}
+.row-count {
+  font-size: 12px;
+  color: var(--red);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.row-line { flex: 1; height: 1px; background: var(--border); }
+
+/* ══════════════════════════════
+   CARDS
+══════════════════════════════ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.pcard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.pcard:hover {
+  transform: scale(1.03);
+  border-color: rgba(229,9,20,0.5);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px rgba(229,9,20,0.3);
+  z-index: 2;
+}
+
+/* colour bar top */
+.cbar { height: 3px; width: 100%; }
+
+.pcard-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+.pcard-head { display: flex; align-items: flex-start; gap: 12px; }
+.p-icon {
+  width: 44px; height: 44px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+}
+.p-titles { flex: 1; min-width: 0; }
+.p-name { font-size: 15px; font-weight: 700; color: white; line-height: 1.25; }
+.p-url { font-size: 11px; color: var(--text-dim); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.p-arrow { font-size: 16px; color: var(--text-dim); flex-shrink: 0; transition: all 0.18s; }
+.pcard:hover .p-arrow { color: var(--red); transform: translate(2px, -2px); }
+
+.p-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; flex: 1; font-weight: 300; }
+
+.p-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.ptag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 2px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.t-free  { background: rgba(229,9,20,0.18); color: #ff6b6b; border: 1px solid rgba(229,9,20,0.3); }
+.t-noads { background: rgba(46,204,113,0.12); color: #6dda97; border: 1px solid rgba(46,204,113,0.25); }
+.t-ads   { background: rgba(241,196,15,0.1); color: #f4d03f; border: 1px solid rgba(241,196,15,0.2); }
+.t-signup{ background: rgba(255,255,255,0.06); color: var(--text-mid); border: 1px solid var(--border2); }
+.t-lic   { background: rgba(155,89,182,0.12); color: #c39bd3; border: 1px solid rgba(155,89,182,0.25); }
+.t-dl    { background: rgba(52,152,219,0.12); color: #7fb3d3; border: 1px solid rgba(52,152,219,0.25); }
+.t-live  { background: rgba(229,9,20,0.25); color: #ff4d4d; border: 1px solid rgba(229,9,20,0.4); }
+.t-kids  { background: rgba(255,165,0,0.12); color: #f0b429; border: 1px solid rgba(255,165,0,0.25); }
+
+/* ══════════════════════════════
+   HIDE STATE
+══════════════════════════════ */
+.pcard.hide { display: none; }
+.row-section.hide { display: none; }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer {
+  background: #080808;
+  border-top: 1px solid var(--border);
+  padding: 48px 32px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 0.05em;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+.footer-logo span { color: white; }
+.footer-sub {
+  font-size: 13px;
+  color: var(--text-dim);
+  max-width: 480px;
+  margin: 0 auto 24px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.share-btns {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.sbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 22px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Barlow', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.18s, transform 0.18s;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sbtn:hover { opacity: 0.85; transform: translateY(-1px); }
+.s-wa    { background: #25d366; color: white; }
+.s-red   { background: var(--red); color: white; }
+.s-ghost { background: transparent; color: var(--text-mid); border: 1px solid var(--border2); }
+.s-ghost:hover { color: white; border-color: var(--border2); }
+
+.footer-legal {
+  font-size: 11px;
+  color: var(--text-dim);
+  line-height: 1.8;
+}
+.footer-legal a { color: var(--text-dim); text-decoration: underline; }
+
+/* ══════════════════════════════
+   ANIMATIONS
+══════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.hero-content { animation: fadeUp 0.6s ease both; }
+.pcard { animation: fadeUp 0.4s ease both; }
+.pcard:nth-child(1){ animation-delay:0.05s }
+.pcard:nth-child(2){ animation-delay:0.10s }
+.pcard:nth-child(3){ animation-delay:0.15s }
+.pcard:nth-child(4){ animation-delay:0.20s }
+.pcard:nth-child(5){ animation-delay:0.25s }
+.pcard:nth-child(6){ animation-delay:0.30s }
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 600px) {
+  .navbar { padding: 0 16px; }
+  .hero-content { padding: 40px 16px 36px; }
+  .main-wrap { padding: 0 16px 60px; }
+  .alert-bar { padding: 10px 16px; }
+  footer { padding: 40px 16px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: 52px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="logo">BARTLETT<span> BRO'S</span></div>
+    <div class="nav-filters">
+      <button class="nf-btn active" onclick="doFilter('all',this)">All</button>
+      <button class="nf-btn" onclick="doFilter('broadcaster',this)">🇬🇧 UK TV</button>
+      <button class="nf-btn" onclick="doFilter('global',this)">🌐 Global</button>
+      <button class="nf-btn" onclick="doFilter('kids',this)">👶 Kids</button>
+      <button class="nf-btn" onclick="doFilter('live',this)">🔴 Live</button>
+      <button class="nf-btn" onclick="doFilter('gem',this)">💎 Gems</button>
+      <button class="nf-btn" onclick="doFilter('noads',this)">🚫 No Ads</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">🇬🇧 UK · 100% Free · 100% Legal</div>
+    <h1 class="hero-title">BARTLETT<br><span class="red">BRO'S</span><br>FREE TV</h1>
+    <p class="hero-tagline">17 free, legal streaming platforms — all in one place. No subscriptions. No dodgy sites. Just great TV, on us.</p>
+    <div class="hero-stats">
+      <span class="hstat"><strong>17</strong> platforms</span>
+      <span class="hstat"><strong>4</strong> ad-free</span>
+      <span class="hstat"><strong>6</strong> kids</span>
+      <span class="hstat"><strong>8</strong> live TV</span>
+    </div>
+    <button class="hero-share-btn" onclick="copyLink()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+      Share with friends
+    </button>
+  </div>
+</header>
+
+<!-- ══ ALERT BAR ══ -->
+<div class="alert-bar">
+  <div class="alert-inner">
+    <p>📤 <strong>Know someone still paying for TV?</strong> Share Bartlett Bro's Free TV — it's completely free!</p>
+    <button class="alert-copy-btn" onclick="copyLink()">Copy link</button>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div class="main-wrap">
+
+  <div class="info-row">
+    <div class="info-icon">💡</div>
+    <div class="info-text">
+      <strong>One thing to know:</strong> BBC iPlayer is totally free and has the best content in the UK — but it legally requires a TV licence. Every other platform on this page works without one. Click any card to open the platform in a new tab.
+    </div>
+  </div>
+
+  <!-- ── UK BROADCASTERS ── -->
+  <div class="row-section" data-section="broadcaster">
+    <div class="row-header">
+      <div class="row-title">🇬🇧 UK Broadcasters</div>
+      <div class="row-count">5 platforms</div>
+      <div class="row-line"></div>
+    </div>
+    <div class="card-grid">
+
+      <a href="https://www.bbc.co.uk/iplayer" target="_blank" rel="noopener" class="pcard" data-cats="broadcaster live kids noads">
+        <div class="cbar" style="background:linear-gradient(90deg,#1565a0,#42a5f5)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">📺</div>
+            <div class="p-titles"><div class="p-name">BBC iPlayer</div><div class="p-url">bbc.co.uk/iplayer</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">The UK's best free streamer. Live BBC channels, full drama series, docs, news and sport. Peaky Blinders, Strictly, Wimbledon — all free.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-noads">No ads</span><span class="ptag t-lic">TV Licence</span><span class="ptag t-dl">Downloads</span><span class="ptag t-live">Live</span><span class="ptag t-kids">Kids</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.itvx.com" target="_blank" rel="noopener" class="pcard" data-cats="broadcaster live kids">
+        <div class="cbar" style="background:linear-gradient(90deg,#e65100,#ff9800)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">📡</div>
+            <div class="p-titles"><div class="p-name">ITVX</div><div class="p-url">itvx.com</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">10,000+ hours free. Love Island, Coronation Street, ITV dramas, plus a strong film library with classic Hollywood blockbusters.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-ads">Has ads</span><span class="ptag t-signup">Signup</span><span class="ptag t-live">Live</span><span class="ptag t-kids">Kids</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.channel4.com" target="_blank" rel="noopener" class="pcard" data-cats="broadcaster live">
+        <div class="cbar" style="background:linear-gradient(90deg,#ad1457,#e91e63)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">🎬</div>
+            <div class="p-titles"><div class="p-name">Channel 4</div><div class="p-url">channel4.com</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">Bake Off, Gogglebox, Film4 movies. Their film library has genuine gems — arthouse and Hollywood alike. Free with signup.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-ads">Has ads</span><span class="ptag t-signup">Signup</span><span class="ptag t-live">Live</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.channel5.com" target="_blank" rel="noopener" class="pcard" data-cats="broadcaster live">
+        <div class="cbar" style="background:linear-gradient(90deg,#2e7d32,#66bb6a)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">📻</div>
+            <div class="p-titles"><div class="p-name">Channel 5 (My5)</div><div class="p-url">channel5.com</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">Live Channel 5 plus catch-up. Big Brother, crime docs, Milkshake kids, Hollywood films. Easy watching.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-ads">Has ads</span><span class="ptag t-signup">Signup</span><span class="ptag t-live">Live</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.s4c.cymru/en/" target="_blank" rel="noopener" class="pcard" data-cats="broadcaster live gem">
+        <div class="cbar" style="background:linear-gradient(90deg,#4caf50,#8bc34a)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">🏴󠁧󠁢󠁷󠁬󠁳󠁿</div>
+            <div class="p-titles"><div class="p-name">S4C</div><div class="p-url">s4c.cymru/en</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">Welsh public broadcaster. English subtitles on many programmes. Unique nature docs, dramas and cultural content.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-noads">No ads</span><span class="ptag t-live">Live</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ── GLOBAL PLATFORMS ── -->
+  <div class="row-section" data-section="global">
+    <div class="row-header">
+      <div class="row-title">🌐 Global Free Platforms</div>
+      <div class="row-count">6 platforms</div>
+      <div class="row-line"></div>
+    </div>
+    <div class="card-grid">
+
+      <a href="https://pluto.tv" target="_blank" rel="noopener" class="pcard" data-cats="global live kids">
+        <div class="cbar" style="background:linear-gradient(90deg,#4527a0,#7e57c2)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">🌐</div>
+            <div class="p-titles"><div class="p-name">Pluto TV</div><div class="p-url">pluto.tv</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">100+ live channels — no signup needed. Comedy Central, Nickelodeon classics, news, movies. Like having cable, totally free.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-ads">Has ads</span><span class="ptag t-live">Live</span><span class="ptag t-kids">Kids</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/feed/storefront" target="_blank" rel="noopener" class="pcard" data-cats="global live kids">
+        <div class="cbar" style="background:linear-gradient(90deg,#c62828,#ef5350)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">▶️</div>
+            <div class="p-titles"><div class="p-name">YouTube Free Movies</div><div class="p-url">youtube.com</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">Thousands of free films on the Movies & TV tab. Live 24/7 news from Sky News, Al Jazeera, BBC News and more.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-ads">Has ads</span><span class="ptag t-live">Live news</span><span class="ptag t-kids">Kids</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://tubitv.com" target="_blank" rel="noopener" class="pcard" data-cats="global">
+        <div class="cbar" style="background:linear-gradient(90deg,#bf360c,#ff7043)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">🎭</div>
+            <div class="p-titles"><div class="p-name">Tubi</div><div class="p-url">tubitv.com</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">Back in the UK since 2024. 20,000+ movies and TV episodes. Dig in and you'll find great indie films and cult classics.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-ads">Has ads</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.plex.tv/en-gb/watch-free/" target="_blank" rel="noopener" class="pcard" data-cats="global live">
+        <div class="cbar" style="background:linear-gradient(90deg,#e6a817,#fdd835)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">🎞</div>
+            <div class="p-titles"><div class="p-name">Plex</div><div class="p-url">plex.tv</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">Free movies, TV and 100+ live channels. Good for docs and world cinema. No account needed to start.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-ads">Has ads</span><span class="ptag t-live">Live</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.crunchyroll.com" target="_blank" rel="noopener" class="pcard" data-cats="global kids">
+        <div class="cbar" style="background:linear-gradient(90deg,#e65100,#ff9800)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">🎌</div>
+            <div class="p-titles"><div class="p-name">Crunchyroll</div><div class="p-url">crunchyroll.com</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">The home of anime. Free tier with ads: Naruto, Attack on Titan, One Piece, thousands of series. Great for teens.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-ads">Has ads</span><span class="ptag t-signup">Signup</span><span class="ptag t-kids">Teens</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.xumo.tv" target="_blank" rel="noopener" class="pcard" data-cats="global live gem">
+        <div class="cbar" style="background:linear-gradient(90deg,#0277bd,#29b6f6)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">📺</div>
+            <div class="p-titles"><div class="p-name">Xumo Play</div><div class="p-url">xumo.tv</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">190+ live channels and on-demand — no signup needed. News, sport highlights, entertainment. Works on any device.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-ads">Has ads</span><span class="ptag t-live">Live</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ── KIDS ── -->
+  <div class="row-section" data-section="kids">
+    <div class="row-header">
+      <div class="row-title">👶 Kids &amp; Family</div>
+      <div class="row-count">3 platforms</div>
+      <div class="row-line"></div>
+    </div>
+    <div class="card-grid">
+
+      <a href="https://www.bbc.co.uk/cbeebies" target="_blank" rel="noopener" class="pcard" data-cats="kids noads">
+        <div class="cbar" style="background:linear-gradient(90deg,#1b5e20,#43a047)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">🟢</div>
+            <div class="p-titles"><div class="p-name">CBeebies</div><div class="p-url">bbc.co.uk/cbeebies</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">BBC's channel for under-6s. Bluey, Hey Duggee, Teletubbies. Zero adverts, completely safe. Best kids platform in the UK.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-noads">No ads</span><span class="ptag t-lic">TV Licence</span><span class="ptag t-kids">Ages 0–6</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.bbc.co.uk/cbbc" target="_blank" rel="noopener" class="pcard" data-cats="kids noads">
+        <div class="cbar" style="background:linear-gradient(90deg,#1565a0,#42a5f5)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">🟦</div>
+            <div class="p-titles"><div class="p-name">CBBC</div><div class="p-url">bbc.co.uk/cbbc</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">For ages 6–12. Horrible Histories, Blue Peter, Newsround, Danger Mouse. Award-winning, educational and ad-free.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-noads">No ads</span><span class="ptag t-lic">TV Licence</span><span class="ptag t-kids">Ages 6–12</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.youtubekids.com" target="_blank" rel="noopener" class="pcard" data-cats="kids">
+        <div class="cbar" style="background:linear-gradient(90deg,#c62828,#ef5350)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">🔵</div>
+            <div class="p-titles"><div class="p-name">YouTube Kids</div><div class="p-url">youtubekids.com</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">Safe, age-filtered YouTube. Parental controls by age group. BBC Kids, National Geographic, NASA — all officially published.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-ads">Has ads</span><span class="ptag t-kids">Ages 2–12</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ── HIDDEN GEMS ── -->
+  <div class="row-section" data-section="gem">
+    <div class="row-header">
+      <div class="row-title">💎 Hidden Gems</div>
+      <div class="row-count">3 underrated platforms</div>
+      <div class="row-line"></div>
+    </div>
+    <div class="card-grid">
+
+      <a href="https://www.arte.tv/en/" target="_blank" rel="noopener" class="pcard" data-cats="gem noads">
+        <div class="cbar" style="background:linear-gradient(90deg,#00695c,#26a69a)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">🎭</div>
+            <div class="p-titles"><div class="p-name">ARTE.tv</div><div class="p-url">arte.tv/en</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">Franco-German public broadcaster. Stunning documentaries, European cinema, arts and culture. Free, ad-free, and genuinely brilliant.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free</span><span class="ptag t-noads">No ads</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.bfi.org.uk/bfi-player" target="_blank" rel="noopener" class="pcard" data-cats="gem">
+        <div class="cbar" style="background:linear-gradient(90deg,#4a148c,#9c27b0)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">🎞</div>
+            <div class="p-titles"><div class="p-name">BFI Player</div><div class="p-url">bfi.org.uk/bfi-player</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">British Film Institute. Free tier has classic British cinema, short films and archive content. Essential for film fans.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Free tier</span><span class="ptag t-signup">Signup</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.kanopy.com" target="_blank" rel="noopener" class="pcard" data-cats="gem noads">
+        <div class="cbar" style="background:linear-gradient(90deg,#e65100,#ff8f00)"></div>
+        <div class="pcard-body">
+          <div class="pcard-head">
+            <div class="p-icon">📚</div>
+            <div class="p-titles"><div class="p-name">Kanopy</div><div class="p-url">kanopy.com</div></div>
+            <div class="p-arrow">↗</div>
+          </div>
+          <p class="p-desc">Free with a UK public library card — completely ad-free. Criterion Collection arthouse, indie films and award-winning docs.</p>
+          <div class="p-tags">
+            <span class="ptag t-free">Library card</span><span class="ptag t-noads">No ads</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+</div><!-- /main-wrap -->
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">BARTLETT <span>BRO'S</span> FREE TV</div>
+  <p class="footer-sub">Share this with anyone still paying for a TV package they don't need. Everything here is completely free and legal in the UK.</p>
+  <div class="share-btns">
+    <a class="sbtn s-wa" href="https://wa.me/?text=Oi!%20Check%20out%20Bartlett%20Bro%27s%20Free%20TV%20-%20all%20the%20free%20legal%20UK%20streaming%20sites%20in%20one%20place.%20No%20subscriptions%20needed!" target="_blank">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <a class="sbtn s-ghost" href="mailto:?subject=Bartlett%20Bro%27s%20Free%20TV%20-%20all%20UK%20free%20streaming&body=Check%20out%20Bartlett%20Bro%27s%20Free%20TV%20-%20every%20free%20legal%20UK%20streaming%20platform%20in%20one%20place.%20No%20subscriptions%20needed!" target="_blank">
+      ✉️ Email
+    </a>
+    <button class="sbtn s-red" onclick="copyLink()">🔗 Copy link</button>
+  </div>
+  <p class="footer-legal">
+    All platforms are free &amp; legal in the UK. BBC iPlayer requires a <a href="https://www.tvlicensing.co.uk" target="_blank">TV licence</a>. Kanopy requires a library card.<br>
+    Content availability subject to licensing changes. &nbsp;·&nbsp; Bartlett Bro's Free TV &nbsp;·&nbsp; Updated April 2026
+  </p>
+</footer>
+
+<script>
+function doFilter(cat, btn) {
+  document.querySelectorAll('.nf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.pcard');
+  const sections = document.querySelectorAll('.row-section');
+  if (cat === 'all') {
+    cards.forEach(c => c.classList.remove('hide'));
+    sections.forEach(s => s.classList.remove('hide'));
+    return;
+  }
+  sections.forEach(s => s.classList.add('hide'));
+  cards.forEach(card => {
+    const cats = (card.dataset.cats || '').split(' ');
+    if (cats.includes(cat)) {
+      card.classList.remove('hide');
+      const sec = card.closest('.row-section');
+      if (sec) sec.classList.remove('hide');
+    } else {
+      card.classList.add('hide');
+    }
+  });
+}
+
+function copyLink() {
+  const url = window.location.href;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(showCopied);
+  } else {
+    const t = document.createElement('textarea');
+    t.value = url; document.body.appendChild(t); t.select();
+    document.execCommand('copy'); document.body.removeChild(t);
+    showCopied();
+  }
+}
+function showCopied() {
+  document.querySelectorAll('.alert-copy-btn, .s-red, .hero-share-btn').forEach(b => {
+    const o = b.textContent;
+    b.textContent = '✓ Copied!';
+    setTimeout(() => b.textContent = o, 2000);
+  });
+}
+</script>
+</body>
+</html>
